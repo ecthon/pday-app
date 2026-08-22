@@ -67,7 +67,7 @@ export function AddPaymentDialog({
                         <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
                             Cancelar
                         </Button>
-                        <Button type="submit" disabled={!title.trim()}>
+                        <Button type="submit" disabled={!title.trim()} className="bg-indigo-500 text-white hover:bg-indigo-600">
                             Adicionar à lista
                         </Button>
                     </DialogFooter>
