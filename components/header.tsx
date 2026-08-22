@@ -13,9 +13,9 @@ export function Header() {
           <h1 className="text-sm font-bold text-gray-800">Ecthon!</h1>
         </div>
       </div>
-      <button className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white">
+      {/* <button className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white">
         <HugeiconsIcon icon={LogoutIcon} size={20} strokeWidth={2} className="text-zinc-400" />
-      </button>
+      </button> */}
     </header>
   );
 }
