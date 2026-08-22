@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Calendar } from '@/components/calendar';
 import { PaymentList } from '@/components/payment-list';
 import { AddPaymentDialog } from '@/components/add-payment-dialog';
+import { getPaymentDayForMonth } from '@/lib/utils';
 
 const billsPaymentDates = [
   {
@@ -85,29 +86,43 @@ export default function Home() {
   const [selectedDay, setSelectedDay] = useState(today.getDate());
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const selectedWeekday = new Date(year, month, selectedDay).toLocaleString('pt-BR', { weekday: 'long' });
-  const paymentsByDay = new Map(bills.map((item) => [item.day, item.events]));
-  const selectedEvents = paymentsByDay.get(selectedDay) ?? [];
+  const paymentsByDay = bills.reduce((payments, bill) => {
+    const paymentDay = getPaymentDayForMonth(bill.day, year, month);
+    const existingEvents = payments.get(paymentDay) ?? [];
+    payments.set(paymentDay, [...existingEvents, ...bill.events]);
+    return payments;
+  }, new Map<number, typeof bills[number]['events']>());
+  const selectedEvents = bills
+    .filter((bill) => getPaymentDayForMonth(bill.day, year, month) === selectedDay)
+    .flatMap((bill) => bill.events);
 
   const toggleBillPaid = (day: number, eventIndex: number) => {
-    setBills((currentBills) => currentBills.map((bill) => (
-      bill.day === day
-        ? {
-          ...bill,
-          events: bill.events.map((event, index) => (
-            index === eventIndex ? { ...event, paid: !event.paid } : event
-          )),
-        }
-        : bill
-    )));
+    setBills((currentBills) => {
+      let matchingEventIndex = 0;
+
+      return currentBills.map((bill) => {
+        if (getPaymentDayForMonth(bill.day, year, month) !== day) return bill;
+
+        const updatedEvents = bill.events.map((event) => {
+          const isSelectedEvent = matchingEventIndex === eventIndex;
+          matchingEventIndex += 1;
+          return isSelectedEvent ? { ...event, paid: !event.paid } : event;
+        });
+
+        return { ...bill, events: updatedEvents };
+      });
+    });
   };
 
   const addEvent = (title: string) => {
     setBills((currentBills) => {
-      const selectedBill = currentBills.find((bill) => bill.day === selectedDay);
+      const selectedBill = currentBills.find(
+        (bill) => getPaymentDayForMonth(bill.day, year, month) === selectedDay,
+      );
 
       if (selectedBill) {
         return currentBills.map((bill) => (
-          bill.day === selectedDay
+          bill === selectedBill
             ? { ...bill, events: [...bill.events, { title, paid: false }] }
             : bill
         ));
