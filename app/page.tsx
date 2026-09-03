@@ -121,7 +121,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-1 flex-col w-full items-center justify-center bg-gray-50 p-3 space-y-4 sm:p-4">
+    <div className="flex flex-1 flex-col w-full items-center justify-center bg-gray-50 p-3 space-y-2 sm:p-4">
       <Calendar
         year={year}
         month={month}
