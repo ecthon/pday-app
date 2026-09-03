@@ -8,30 +8,16 @@ import { getPaymentDayForMonth } from '@/lib/utils';
 
 const billsPaymentDates = [
   {
-    day: 5,
-    events: [
-      { title: 'MRV', paid: false },
-      { title: 'Água', paid: false },
-    ],
-  },
-  {
-    day: 6,
-    events: [
-      { title: 'MRVteclado', paid: false },
-      { title: 'Água liquida', paid: false },
-      { title: 'Água geladinha', paid: false },
-    ],
-  },
-  {
     day: 7,
     events: [
-      { title: 'Internet', paid: false },
+      { title: 'Internet TIM', paid: false },
     ],
   },
   {
     day: 8,
     events: [
       { title: 'Claro Ecthon', paid: false },
+      { title: 'MRV', paid: false },
     ],
   },
   {
@@ -43,25 +29,25 @@ const billsPaymentDates = [
   {
     day: 15,
     events: [
-      { title: 'Moradia', paid: false },
+      { title: 'Habitação', paid: false },
     ],
   },
   {
     day: 17,
     events: [
-      { title: 'Carrefour', paid: false },
+      { title: 'Cartão Carrefour', paid: false },
     ],
   },
   {
     day: 18,
     events: [
-      { title: 'Inter', paid: false },
+      { title: 'Cartão Inter', paid: false },
     ],
   },
   {
     day: 19,
     events: [
-      { title: 'Nubank', paid: false },
+      { title: 'Cartão Nubank', paid: false },
     ],
   },
   {
@@ -73,7 +59,7 @@ const billsPaymentDates = [
   {
     day: 25,
     events: [
-      { title: 'Amazon', paid: false },
+      { title: 'Cartão Amazon', paid: false },
     ],
   },
 ]; // Example bill payment dates
