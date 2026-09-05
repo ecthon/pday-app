@@ -76,7 +76,7 @@ export function Calendar({
                   } ${selectedDay === dayNumber ? 'ring-indigo-400' : ''}`}
               >
                 <span>{dayNumber}</span>
-                {isToday ? <span className="mt-1 h-2 w-2 border border-white rounded-full bg-indigo-500" /> : <span className="mt-1 h-2 w-2" />}
+                {isToday ? <span className="mt-1 h-2 w-2 border border-white rounded-full bg-zinc-500" /> : <span className="mt-1 h-2 w-2" />}
               </button>
             );
           })}
