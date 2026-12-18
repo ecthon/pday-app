@@ -5,7 +5,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 flex w-full items-center justify-between bg-indigo-50/80 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-xl">
       <div className="flex w-full items-center gap-2">
-        <div className="flex size-11 items-center justify-center rounded-full bg-indigo-500 text-white shadow-md shadow-indigo-500/30">
+        <div className="flex size-10 items-center justify-center rounded-full bg-indigo-100 text-indigo-700">
           <p className="font-semibold">EB</p>
         </div>
         <div className="flex items-start justify-center gap-1">

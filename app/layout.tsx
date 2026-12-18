@@ -35,7 +35,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-indigo-50/60 shadow-[0_0_40px_rgba(79,70,229,0.08)] sm:border-x sm:border-indigo-100">
+      <body className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-indigo-50/60 sm:border-x sm:border-indigo-100">
         <Header />
         {children}
       </body>

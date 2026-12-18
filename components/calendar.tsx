@@ -31,9 +31,9 @@ export function Calendar({
   const monthStartWeekday = new Date(year, month, 1).getDay();
 
   return (
-    <section className="w-full rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-zinc-100">
+    <section className="w-full rounded-2xl bg-white p-4 ring-1 ring-zinc-100">
         <div className="mb-4 flex items-center space-x-2">
-          <div className="flex size-11 items-center justify-center rounded-2xl bg-indigo-50">
+          <div className="flex size-10 items-center justify-center rounded-xl bg-indigo-50">
             <HugeiconsIcon icon={Calendar03Icon} size={20} strokeWidth={2} className="text-indigo-500" />
           </div>
           <h2 className="text-xl font-bold capitalize leading-tight tracking-tight text-zinc-900">
@@ -71,7 +71,7 @@ export function Calendar({
                 type="button"
                 onClick={() => onDaySelect(dayNumber)}
                 aria-pressed={selectedDay === dayNumber}
-                className={`flex aspect-square min-h-11 flex-col items-center justify-center rounded-2xl text-sm font-semibold transition active:scale-95 ${isDayFullyPaid ? 'bg-emerald-400 text-white shadow-sm shadow-emerald-400/40' : hasPayment ? 'bg-indigo-500 text-white shadow-sm shadow-indigo-500/40' : 'bg-zinc-50 text-zinc-700 hover:bg-zinc-100'} ${selectedDay === dayNumber ? 'ring-2 ring-indigo-950 ring-offset-2' : ''}`}
+                className={`flex aspect-square min-h-11 flex-col items-center justify-center rounded-xl text-sm font-medium transition active:scale-[0.97] ${isDayFullyPaid ? 'bg-emerald-100 text-emerald-700' : hasPayment ? 'bg-indigo-100 text-indigo-700' : 'bg-zinc-50 text-zinc-700 hover:bg-zinc-100'} ${selectedDay === dayNumber ? 'ring-2 ring-indigo-400 ring-offset-1' : ''}`}
               >
                 <span>{dayNumber}</span>
                 {isToday ? <span className="mt-0.5 size-1.5 rounded-full bg-current opacity-80" /> : <span className="mt-0.5 size-1.5" />}

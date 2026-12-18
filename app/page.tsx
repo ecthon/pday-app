@@ -130,10 +130,10 @@ export default function Home() {
         onDaySelect={setSelectedDay}
       />
 
-      <section className="w-full rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-zinc-100">
+      <section className="w-full rounded-2xl bg-white p-4 ring-1 ring-zinc-100">
         <div className="mb-3 flex items-center justify-between">
-          <div className="flex w-full items-center justify-between gap-2 rounded-3xl bg-indigo-50 px-4 py-3">
-            <p className="text-3xl font-bold leading-none tracking-tight text-indigo-950">{selectedDay}</p>
+          <div className="flex w-full items-center justify-between gap-2 rounded-2xl bg-indigo-50 px-4 py-3">
+            <p className="text-2xl font-bold leading-none tracking-tight text-indigo-950">{selectedDay}</p>
             <p className="flex-1 text-sm font-medium capitalize text-indigo-900/70">{selectedWeekday}</p>
             <AddPaymentDialog
               open={isAddDialogOpen}
