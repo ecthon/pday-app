@@ -17,26 +17,26 @@ type PaymentListProps = {
 export function PaymentList({ events, onTogglePaid }: PaymentListProps) {
     if (events.length === 0) {
         return (
-            <p className="rounded-2xl border border-dashed border-zinc-300 bg-white p-4 text-sm text-zinc-500">
+            <p className="rounded-3xl border border-dashed border-zinc-200 bg-zinc-50/60 px-4 py-8 text-center text-sm text-zinc-400">
                 Não há compromissos registrados para este dia.
             </p>
         );
     }
 
     return (
-        <ul className="space-y-2">
+        <ul className="flex flex-col gap-2">
             {events.map((event, index) => (
-                <li key={`${event.title}-${index}`} className="flex items-center justify-between rounded-lg bg-zinc-50 py-2 px-3">
-                    <p className={`text-sm font-medium leading-5 ${event.paid ? 'text-zinc-400 line-through' : 'text-zinc-900'}`}>{event.title}</p>
+                <li key={`${event.title}-${index}`} className={`flex min-h-14 items-center justify-between gap-3 rounded-3xl px-4 py-3 ring-1 transition ${event.paid ? 'bg-emerald-50/70 ring-emerald-100' : 'bg-zinc-50 ring-zinc-100'}`}>
+                    <p className={`text-[15px] font-medium leading-5 ${event.paid ? 'text-zinc-400 line-through' : 'text-zinc-900'}`}>{event.title}</p>
                     <button
                         type="button"
                         onClick={() => onTogglePaid(index)}
                         aria-pressed={event.paid}
-                        className={`mt-1 text-sm ${event.paid ? 'text-blue-600' : 'text-zinc-500 hover:text-zinc-700'}`}
+                        className="flex size-11 shrink-0 items-center justify-center rounded-full transition active:scale-90"
                     >
                         {event.paid
-                            ? <HugeiconsIcon icon={CheckmarkSquare02Icon} size={20} strokeWidth={2} className="text-indigo-500" />
-                            : <HugeiconsIcon icon={SquareIcon} size={20} strokeWidth={2} className="text-zinc-500" />
+                            ? <HugeiconsIcon icon={CheckmarkSquare02Icon} size={26} strokeWidth={2} className="text-emerald-500" />
+                            : <HugeiconsIcon icon={SquareIcon} size={26} strokeWidth={1.5} className="text-zinc-300" />
                         }
                     </button>
                 </li>

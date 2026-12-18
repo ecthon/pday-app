@@ -121,7 +121,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-1 flex-col w-full items-center bg-gray-50 p-3 space-y-2 sm:p-4">
+    <main className="flex w-full flex-1 flex-col gap-3 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-1">
       <Calendar
         year={year}
         month={month}
@@ -130,11 +130,11 @@ export default function Home() {
         onDaySelect={setSelectedDay}
       />
 
-      <div className="w-full max-w-2xl rounded-2xl bg-white p-3 sm:p-4">
+      <section className="w-full rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-zinc-100">
         <div className="mb-3 flex items-center justify-between">
-          <div className="flex w-full justify-between items-center space-x-2 rounded-lg bg-indigo-50 px-3 py-2">
-            <p className="text-xl font-semibold text-indigo-900 sm:text-2xl sm:font-bold">{selectedDay}</p>
-            <p className="text-sm font-medium capitalize text-indigo-900 sm:text-base">{selectedWeekday}</p>
+          <div className="flex w-full items-center justify-between gap-2 rounded-3xl bg-indigo-50 px-4 py-3">
+            <p className="text-3xl font-bold leading-none tracking-tight text-indigo-950">{selectedDay}</p>
+            <p className="flex-1 text-sm font-medium capitalize text-indigo-900/70">{selectedWeekday}</p>
             <AddPaymentDialog
               open={isAddDialogOpen}
               selectedDay={selectedDay}
@@ -148,7 +148,7 @@ export default function Home() {
           events={selectedEvents}
           onTogglePaid={(eventIndex) => toggleBillPaid(selectedDay, eventIndex)}
         />
-      </div>
-    </div >
+      </section>
+    </main>
   );
 }

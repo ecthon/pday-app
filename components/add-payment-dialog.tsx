@@ -42,10 +42,10 @@ export function AddPaymentDialog({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogTrigger render={<Button className="size-8 rounded-full bg-indigo-500 text-white hover:bg-indigo-600" aria-label="Adicionar pagamento" />}>
+            <DialogTrigger render={<Button className="size-11 rounded-full bg-indigo-500 text-white shadow-md shadow-indigo-500/30 transition hover:bg-indigo-600 active:scale-95" aria-label="Adicionar pagamento" />}>
                 <PlusIcon />
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="rounded-[1.75rem] sm:max-w-sm">
                 <form onSubmit={handleSubmit}>
                     <DialogHeader>
                         <DialogTitle>Adicionar pagamento</DialogTitle>
@@ -56,6 +56,7 @@ export function AddPaymentDialog({
                     <div className="grid gap-2 py-4">
                         <Label htmlFor="event-title">Título</Label>
                         <Input
+                            className="h-12 rounded-2xl text-base"
                             id="event-title"
                             value={title}
                             onChange={(event) => setTitle(event.target.value)}
@@ -64,10 +65,10 @@ export function AddPaymentDialog({
                         />
                     </div>
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+                        <Button type="button" variant="outline" className="h-11 rounded-full px-5" onClick={() => onOpenChange(false)}>
                             Cancelar
                         </Button>
-                        <Button type="submit" disabled={!title.trim()} className="bg-indigo-500 text-white hover:bg-indigo-600">
+                        <Button type="submit" disabled={!title.trim()} className="h-11 rounded-full bg-indigo-500 px-5 text-white hover:bg-indigo-600">
                             Adicionar à lista
                         </Button>
                     </DialogFooter>
