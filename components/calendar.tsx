@@ -31,22 +31,21 @@ export function Calendar({
   const monthStartWeekday = new Date(year, month, 1).getDay();
 
   return (
-    <div className="flex w-full items-center justify-center bg-gray-50">
-      <div className="w-full max-w-2xl rounded-2xl bg-white p-3 sm:p-4">
+    <section className="w-full rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-zinc-100">
         <div className="mb-4 flex items-center space-x-2">
-          <div className="flex size-10 items-center justify-center rounded-full bg-indigo-50">
+          <div className="flex size-11 items-center justify-center rounded-2xl bg-indigo-50">
             <HugeiconsIcon icon={Calendar03Icon} size={20} strokeWidth={2} className="text-indigo-500" />
           </div>
-          <h1 className="text-lg font-semibold leading-tight text-gray-800 sm:text-2xl sm:font-bold">
+          <h2 className="text-xl font-bold capitalize leading-tight tracking-tight text-zinc-900">
             <span>{monthName.toUpperCase()}</span> <span className="text-zinc-400">{year}</span>
-          </h1>
+          </h2>
         </div>
 
         <div className="grid w-full grid-cols-7 gap-1">
           {daysOfWeek.map((day) => (
             <div
               key={day}
-              className="flex h-10 items-center justify-center rounded-md text-xs font-medium text-zinc-500 sm:h-12 sm:text-sm"
+              className="flex h-8 items-center justify-center text-[11px] font-semibold uppercase tracking-wide text-zinc-400"
             >
               {day}
             </div>
@@ -55,7 +54,7 @@ export function Calendar({
           {Array.from({ length: monthStartWeekday }).map((_, index) => (
             <div
               key={`blank-${index}`}
-              className="h-10 rounded-md bg-transparent sm:h-12"
+              className="aspect-square"
             />
           ))}
 
@@ -72,16 +71,14 @@ export function Calendar({
                 type="button"
                 onClick={() => onDaySelect(dayNumber)}
                 aria-pressed={selectedDay === dayNumber}
-                className={`flex h-10 flex-col items-center justify-center rounded-md text-xs font-medium transition sm:h-12 sm:text-sm ${isDayFullyPaid ? 'bg-emerald-300 text-white shadow-sm hover:bg-indigo-500' : hasPayment ? 'bg-indigo-300 text-white shadow-sm hover:bg-indigo-400' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
-                  } ${selectedDay === dayNumber ? 'ring-indigo-400' : ''}`}
+                className={`flex aspect-square min-h-11 flex-col items-center justify-center rounded-2xl text-sm font-semibold transition active:scale-95 ${isDayFullyPaid ? 'bg-emerald-400 text-white shadow-sm shadow-emerald-400/40' : hasPayment ? 'bg-indigo-500 text-white shadow-sm shadow-indigo-500/40' : 'bg-zinc-50 text-zinc-700 hover:bg-zinc-100'} ${selectedDay === dayNumber ? 'ring-2 ring-indigo-950 ring-offset-2' : ''}`}
               >
                 <span>{dayNumber}</span>
-                {isToday ? <span className="mt-1 h-2 w-2 border border-white rounded-full bg-indigo-400" /> : <span className="mt-1 h-2 w-2" />}
+                {isToday ? <span className="mt-0.5 size-1.5 rounded-full bg-current opacity-80" /> : <span className="mt-0.5 size-1.5" />}
               </button>
             );
           })}
         </div>
-      </div>
-    </div>
+    </section>
   );
 }
